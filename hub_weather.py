@@ -75,7 +75,7 @@ if prompt := st.chat_input("도시 이름을 입력하세요"):
   with st.chat_message("user"):
     st.markdown(prompt)
   st.session_state.message.append({"role":"user", "content":prompt})
- with st.chat_message("assistant"):
+  with st.chat_message("assistant"):
     Eng_city = stn_key.get(prompt, prompt)
   #st.write(city)
     weather_data = get_weather(Eng_city)
