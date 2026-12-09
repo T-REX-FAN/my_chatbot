@@ -40,7 +40,7 @@ data_line = clean_lines[-1]
 
 # st.write(type(data_line))
   
-
+stn_key = {"서울":"108","부산":"159","대구": "143", "광주": "156","대전": "133","제주": "184","강릉": "105", "전주": "146", "춘천": "101"}
 
 sample_text = "Hello, python world"
 
@@ -76,7 +76,7 @@ if prompt := st.chat_input("도시 이름을 입력하세요"):
     st.markdown(prompt)
   st.session_state.message.append({"role":"user", "content":prompt})
  with st.chat_message("assistant"):
-    Eng_city = city_map.get(prompt, prompt)
+    Eng_city = stn_key.get(prompt, prompt)
   #st.write(city)
     weather_data = get_weather(Eng_city)
     # st.write(weather_data)
