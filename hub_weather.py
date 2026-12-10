@@ -24,7 +24,7 @@ def get_hub_weather(stn_key):
   response = requests.get(url)
   #st.write(response.json())
 
-all_lines = response.text.split('\n')
+# all_lines = response.text.split('\n')
 
 clean_lines = []
 
