@@ -49,7 +49,7 @@ sample_text = "Hello, python world"
 
 st.write(sample_text[13:])
 
-st.write(data_line[40:46])
+# st.write(data_line[40:46])
 
 rah = data_line.split()
 # st.write(rah)
