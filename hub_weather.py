@@ -15,6 +15,8 @@ tm_value = now_kst.strftime('%Y%m%d%H%M')
 if "message" not in st.session_state:
   st.session_state.message = []
 
+clean_lines = []
+
 for message in st.session_state.message:
   with st.chat_message(message["role"]):
     st.markdown(message["content"])
@@ -23,20 +25,19 @@ def get_hub_weather(stn_key):
   url = f"https://apihub.kma.go.kr/api/typ01/url/kma_sfctm2.php?tm=tm_value&stn=0&help=1&authKey=WHPm-aVWQvmz5vmlVgL54Q"
   response = requests.get(url)
   #st.write(response.json())
-
-# all_lines = response.text.split('\n')
-
-clean_lines = []
-
+  all_lines = response.text.split('\n')
+  for line in all_lines:
+  if line != "" and not line.startswith('#'):
+    clean_lines.append(line)
+  data_line = clean_lines[-1]
+  rah = data_line.split()
+  current_temp = (rah[11])
 clone_lines = []
 sample_data = [0.3, 10.0, 1.6, 56.0, 6.9, -9.0, -9.0, -9.0, -9.0]
 for clone_lines in sample_data:
   if clone_lines == 1.6 :
     st.write("샘플실험:", clone_lines)
 
-# for line in all_lines:
-#   if line != "" and not line.startswith('#'):
-#     clean_lines.append(line)
 
 
 # data_line = clean_lines[-1]
@@ -83,16 +84,16 @@ if prompt := st.chat_input("도시 이름을 입력하세요"):
   #st.write(city)
     weather_data = get_hub_weather(Eng_city)
     # st.write(weather_data)
-    if weather_data.get("cod") == 200:
+    if weather_data.get("cod") == 200:  
    #Eng_city = city_map.get(prompt, prompt)
       # st.write(city)
       weather_data = get_hub_weather(Eng_city)
       # st.write(weather_data)
       st.write(f"{prompt}의 날씨를 알려준다")
-      st.write(f"날씨는 : weather_dict[{weather_data['weather'][0]['main']}]")
-      st.write(f"온도는 : {round(weather_data['main']['temp'])} C")
-      st.write(f"최저온도는 : {round(weather_data['main']['temp_min'])} C")
-      st.write(f"최고온도는 : {round(weather_data['main']['temp_max'])} C")
+      st.write(f"날씨는 : ")
+      st.write(f"온도는 : C")
+      st.write(f"최저온도는 : C")
+      st.write(f"최고온도는 :  C")
       reply = f"{prompt}의 현재 날씨는 \n\n 기온:{round(weather_data['main']['temp'])} 이고 \n 상태는 weather_dict[{weather_data['weather'][0]['main']}]"
       st.markdown(reply)
       st.session_state.message.append({"role":"assistant", "content":reply})
