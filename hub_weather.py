@@ -65,10 +65,10 @@ st.write(sample_text[13:])
 
 
 
-st.write("현재 시간:", now_kst)
-st.write("현재 온도:", current_temp, "C")
-st.write("변환된 현재 시간:", tm_value)
-# st.write(response.text)
+# st.write("현재 시간:", now_kst)
+# st.write("현재 온도:", current_temp, "C")
+# st.write("변환된 현재 시간:", tm_value)
+# # st.write(response.text)
 
 
 # for 
