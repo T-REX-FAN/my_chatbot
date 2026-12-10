@@ -34,9 +34,9 @@ for clone_lines in sample_data:
   if clone_lines == 1.6 :
     st.write("샘플실험:", clone_lines)
 
-for line in all_lines:
-  if line != "" and not line.startswith('#'):
-    clean_lines.append(line)
+# for line in all_lines:
+#   if line != "" and not line.startswith('#'):
+#     clean_lines.append(line)
 
 
 data_line = clean_lines[-1]
