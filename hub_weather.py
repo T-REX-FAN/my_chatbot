@@ -27,8 +27,8 @@ def get_hub_weather(stn_key):
   #st.write(response.json())
   all_lines = response.text.split('\n')
   for line in all_lines:
-  if line != "" and not line.startswith('#'):
-    clean_lines.append(line)
+    if line != "" and not line.startswith('#'):
+      clean_lines.append(line)
   data_line = clean_lines[-1]
   rah = data_line.split()
   current_temp = (rah[11])
