@@ -39,7 +39,7 @@ for clone_lines in sample_data:
 #     clean_lines.append(line)
 
 
-data_line = clean_lines[-1]
+# data_line = clean_lines[-1]
 
 # st.write(type(data_line))
   
