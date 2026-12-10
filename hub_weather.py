@@ -32,6 +32,8 @@ def get_hub_weather(stn_key):
   data_line = clean_lines[-1]
   rah = data_line.split()
   current_temp = (rah[11])
+  ws = rah[3]
+  hm = rah[13]
 clone_lines = []
 sample_data = [0.3, 10.0, 1.6, 56.0, 6.9, -9.0, -9.0, -9.0, -9.0]
 for clone_lines in sample_data:
@@ -70,6 +72,7 @@ st.write(sample_text[13:])
 # st.write("현재 온도:", current_temp, "C")
 # st.write("변환된 현재 시간:", tm_value)
 # # st.write(response.text)
+
 
 
 # for 
