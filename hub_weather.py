@@ -22,7 +22,7 @@ for message in st.session_state.message:
     st.markdown(message["content"])
 
 def get_hub_weather(stn_key):
-  url = f"https://apihub.kma.go.kr/api/typ01/url/kma_sfctm2.php?tm=tm_value&stn=0&help=1&authKey=WHPm-aVWQvmz5vmlVgL54Q"
+  url = f"https://apihub.kma.go.kr/api/typ01/url/kma_sfctm2.php?tm={tm_value}&stn={prompt}&help={1}&authKey={WHPm-aVWQvmz5vmlVgL54Q}"
   response = requests.get(url)
   #st.write(response.json())
   all_lines = response.text.split('\n')
@@ -87,7 +87,7 @@ if prompt := st.chat_input("도시 이름을 입력하세요"):
   #st.write(city)
     weather_data = get_hub_weather(Eng_city)
     # st.write(weather_data)
-    if weather_data.get("cod") == 200:  
+    # if weather_data.get("cod") == 200:  
    #Eng_city = city_map.get(prompt, prompt)
       # st.write(city)
       weather_data = get_hub_weather(Eng_city)
