@@ -132,15 +132,15 @@ if "messages" not in st.session_state:
 
 # 기존 대화 기록 화면에 출력하기
 for message in st.session_state.messages:
-    with st.write(message["role"]):
+    with st.chat_message(message["role"]):
         st.markdown(message["content"])
 
 # 기상청 데이터를 가져와서 파싱하는 함수
 def get_kma_weather(stn_id):
     # 한국 시간 기준 현재 시간의 '정시' 구하기
     kst = ZoneInfo("Asia/Seoul")
-    now_kst = datetime.now(kst)._____(minute=0, second=0, microsecond=0)
-    tm_value = now_kst._____('%Y%m%d%H%M')
+    now_kst = datetime.now(kst).replace(minute=0, second=0, microsecond=0)
+    tm_value = now_kst.strftime('%Y%m%d%H%M')
     
     # 인증키 및 URL 설정
     auth_key = "HKQyUIPtQ72kMlCD7UO9cw"
@@ -152,7 +152,7 @@ def get_kma_weather(stn_id):
     
     try:
         # 데이터 파싱 - 전체 텍스트를 줄바꿈('\n') 기준으로 쪼개서 리스트로 만들기
-        lines = response.text._____
+        lines = response.text.split
         
         # 날씨 정보가 있는 줄만 추출할 리스트
         clean_lines = []
