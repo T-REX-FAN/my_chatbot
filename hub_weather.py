@@ -162,7 +162,7 @@ def get_kma_weather(stn_id):
                 clean_lines.append(line)  # 깨끗한 상자에 담기!
         
         # 깨끗한 줄들 중에서 가장 마지막 줄 선택하기
-        data_line = clean_lines[_____]
+        data_line = clean_lines[-1]
         
         # 공백 기준으로 데이터 분리 (리스트화)
         values = data_line._____
