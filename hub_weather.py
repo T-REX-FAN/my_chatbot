@@ -125,19 +125,19 @@ station_map = {
     "전주": "146",
     "춘천": "101"
 }
-
-station_list = [
-    "서울",
-    "부산",
-    "인천",
-    "대구",
-    "광주",
-    "대전",
-    "제주",
-    "강릉",
-    "전주",
-    "춘천"
-  ]
+# stn_id = station_map.get(prompt)
+# station_list = [
+#     "서울",
+#     "부산",
+#     "인천",
+#     "대구",
+#     "광주",
+#     "대전",
+#     "제주",
+#     "강릉",
+#     "전주",
+#     "춘천"
+#   ]
 
 # 세션 상태 초기화 (챗봇의 단기 기억 수첩)
 if "messages" not in st.session_state:
@@ -197,12 +197,10 @@ if prompt := st.chat_input("도시 이름을 입력하세요. 제가 알려드�
     st.markdown(prompt)
   st.session_state.messages.append({"role":"user", "content" : prompt})
   with st.chat_message("assistant"):
-    if station_list in prompt:
-      stn_id = station_map.get(prompt)
-      for key,kay in station_map:
-        if key in prompt:  
-          stn_id = kay
-          break
+    for key,kay in station_map:
+      if key in prompt:  
+        stn_id = kay
+        break
         result = get_kma_weather(stn_id)
         if result["success"]:
           reply = f"이게 [{prompt}] 날씨임 \n\n" \
