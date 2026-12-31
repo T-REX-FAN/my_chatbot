@@ -211,5 +211,5 @@ if prompt := st.chat_input("도시 이름을 입력하세요. 제가 알려드�
       else:
         reply = "그딴 지역이 없어염"
 
-    st.markdown(reply)
-    st.session_state.messages.append({"role":"assistant", "content" : prompt})
+      st.markdown(reply)
+      st.session_state.messages.append({"role":"assistant", "content" : prompt})
