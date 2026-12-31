@@ -143,7 +143,7 @@ def get_kma_weather(stn_id):
     tm_value = now_kst.strftime('%Y%m%d%H%M')
     
     # 인증키 및 URL 설정
-    auth_key = "HKQyUIPtQ72kMlCD7UO9cw"
+    auth_key = "WHPm-aVWQvmz5vmlVgL54Q"
     url = f"https://apihub.kma.go.kr/api/typ01/url/kma_sfctm2.php?tm={tm_value}&stn={stn_id}&help=1&authKey={auth_key}"
     
     response = requests.get(url)
@@ -152,7 +152,7 @@ def get_kma_weather(stn_id):
     
     try:
         # 데이터 파싱 - 전체 텍스트를 줄바꿈('\n') 기준으로 쪼개서 리스트로 만들기
-        lines = response.text.split
+        lines = response.text.split('\n')
         
         # 날씨 정보가 있는 줄만 추출할 리스트
         clean_lines = []
@@ -165,7 +165,7 @@ def get_kma_weather(stn_id):
         data_line = clean_lines[-1]
         
         # 공백 기준으로 데이터 분리 (리스트화)
-        values = data_line._____
+        values = data_line.split()
         
         # 명세서 기준 인덱스 매칭
         # TA(기온): 9번, WS(풍속): 3번, HM(습도): 12번 또는 13번 등 (데이터 포맷에 맞춤)
