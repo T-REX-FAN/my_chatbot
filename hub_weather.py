@@ -179,7 +179,7 @@ def get_kma_weather(stn_id):
     except Exception as e:
         return {"success": False, "error": str(e)}
 
-if prompt := st.chat_input("도시 이름을 입력하세요. 제가 알려드리죠")
+if prompt := st.chat_input("도시 이름을 입력하세요. 제가 알려드리죠"):
   with st.chat_message("user"):
     st.markdown(prompt)
   st.session_state.messages.append({"role":"user", "content" : prompt})
