@@ -126,6 +126,19 @@ station_map = {
     "춘천": "101"
 }
 
+station_list = [
+    "서울",
+    "부산",
+    "인천",
+    "대구",
+    "광주",
+    "대전",
+    "제주",
+    "강릉",
+    "전주",
+    "춘천"
+  ]
+
 # 세션 상태 초기화 (챗봇의 단기 기억 수첩)
 if "messages" not in st.session_state:
     st.session_state.messages = []
@@ -184,18 +197,19 @@ if prompt := st.chat_input("도시 이름을 입력하세요. 제가 알려드�
     st.markdown(prompt)
   st.session_state.messages.append({"role":"user", "content" : prompt})
   with st.chat_message("assistant"):
-    stn_id = station_map.get(prompt)
-    if stn_id:
-      result = get_kma_weather(stn_id)
-      if result["success"]:
-        reply = f"이게 [{prompt}] 날씨임 \n\n" \
-                f"현재 [{prompt}] 기온은 {result['temp']}C 이고 \n\n" \
-                f"현재 [{prompt}] 풍속은 초속 {result['wind']} 이며 \n\n" \
-                f"상대습도는 {result['humidity']}% 이다 "
+    if station_list in prompt:
+      stn_id = station_map.get(prompt)
+      if stn_id:
+        result = get_kma_weather(stn_id)
+        if result["success"]:
+          reply = f"이게 [{prompt}] 날씨임 \n\n" \
+                  f"현재 [{prompt}] 기온은 {result['temp']}C 이고 \n\n" \
+                  f"현재 [{prompt}] 풍속은 초속 {result['wind']} 이며 \n\n" \
+                  f"상대습도는 {result['humidity']}% 이다 "
+        else:
+          reply = "못불러왔떠염"
       else:
-        reply = "못불러왔떠염"
-    else:
-      reply = "그딴 지역이 없어염"
+        reply = "그딴 지역이 없어염"
 
     st.markdown(reply)
     st.session_state.messages.append({"role":"assistant", "content" : prompt})
