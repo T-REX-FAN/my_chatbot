@@ -199,7 +199,10 @@ if prompt := st.chat_input("도시 이름을 입력하세요. 제가 알려드�
   with st.chat_message("assistant"):
     if station_list in prompt:
       stn_id = station_map.get(prompt)
-      if stn_id:
+      for key,kay in station_map:
+        if key in prompt:  
+          stn_id = kay
+          break
         result = get_kma_weather(stn_id)
         if result["success"]:
           reply = f"이게 [{prompt}] 날씨임 \n\n" \
